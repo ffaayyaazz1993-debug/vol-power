@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="true"
+        android:icon="@android:drawable/ic_lock_power_off"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.VolPower">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+            Volume-down as Power-Up. An AccessibilityService is the only route a
+            normal app has to let a hardware key trigger the system power dialog:
+            GLOBAL_ACTION_POWER_DIALOG needs an accessibility service with
+            canPerformGlobalActions, and FLAG_REQUEST_FILTER_KEY_EVENTS is what
+            lets us see (and selectively consume) volume-down key events.
+        -->
+        <service
+            android:name=".VolumePowerAccessibilityService"
+            android:exported="true"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+    </application>
+
+</manifest>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Volume Power</string>
+    <string name="accessibility_description">Lets Volume Down act as Power Up (opens the system power menu).</string>
+    <string name="how_to">Hold Volume Down to open the power menu (or switch to single tap below). The first step of a quick press still works as normal volume.</string>
+    <string name="mode_longpress">Hold (0.6s) — volume press stays usable</string>
+    <string name="mode_tap">Single tap — replaces volume down entirely</string>
+    <string name="open_settings">Open Accessibility Settings</string>
+</resources>
